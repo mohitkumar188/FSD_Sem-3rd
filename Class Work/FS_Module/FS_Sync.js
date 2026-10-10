@@ -1,0 +1,36 @@
+const fs = require('fs');
+
+
+
+// fs.writeFileSync('example.txt', 'Hello, this is experiment 2 in FSD workshop', 'utf8');
+// console.log('create file run successfully');
+
+
+// const data=fs.readFileSync('example.txt', 'utf8');
+// console.log('file content is:', data);
+
+
+// fs.appendFileSync('example.txt', '\nThis is the new line', 'utf8');
+// console.log('Example file run is appended');
+
+
+// fs.unlinkSync('student1.txt');
+// console.log('student1.txt file has been deleted');
+
+
+
+fs.mkdirSync('sample folder');
+console.log('a new folder is created');
+
+
+// fs.rmdirSync('sample folder');
+// console.log('new folder is deleted');
+
+
+if (fs.existsSync('secastudent.txt')) {
+    console.log('files exists');
+}
+else {
+    console.log('file not found, need to create this file');
+}
+

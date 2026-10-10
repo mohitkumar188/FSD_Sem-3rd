@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOM Window Methods</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f4f6f8;
+        }
+        button {
+            padding: 10px 16px;
+            margin: 6px;
+            font-size: 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Window Object Controls (Popup Operations)</h2>
+    <button onclick="openWindow()">Open New Window</button>
+    <button onclick="moveWindow()">Move Window</button>
+    <button onclick="resizeWindow()">Resize Window</button>
+    <button onclick="closeWindow()">Close Window</button>
+
+    <script>
+        let myWindow = null;
+
+        function openWindow() {
+            // Correct syntax: features must be a single comma-separated string without 'px'
+            const features = "width=500,height=400,left=200,top=150,resizable=yes";
+            
+            myWindow = window.open("", "DemoPopup", features);
+
+            if (!myWindow) {
+                alert("Popup blocked! Please allow popups for this site.");
+                return;
+            }
+
+            myWindow.document.body.innerHTML = `
+                <div style="font-family: Arial; padding: 20px; text-align: center;">
+                    <h3>New Pop-up Window</h3>
+                    <p>Controlled via parent window methods.</p>
+                </div>
+            `;
+        }
+
+        function moveWindow() {
+            if (myWindow && !myWindow.closed) {
+                myWindow.moveTo(400, 300); // Screen ke coordinate (X=400, Y=300) par shift karega
+                myWindow.focus();
+            } else {
+                alert("Please open the window first!");
+            }
+        }
+
+        function resizeWindow() {
+            if (myWindow && !myWindow.closed) {
+                myWindow.resizeTo(650, 500); // Window ki nayi width aur height set karega
+                myWindow.focus();
+            } else {
+                alert("Please open the window first!");
+            }
+        }
+
+        function closeWindow() {
+            if (myWindow && !myWindow.closed) {
+                myWindow.close();
+            } else {
+                alert("Window is already closed or not opened yet.");
+            }
+        }
+    </script>
+</body>
+</html>

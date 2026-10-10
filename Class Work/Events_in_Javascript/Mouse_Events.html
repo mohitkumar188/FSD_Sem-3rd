@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Events Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="form">
+        <h1>Mouse Events Demo</h1>
+
+        <label for="interactive-btn">Click or Double Click:</label>
+        <button id="interactive-btn" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #2b6cb0; cursor: pointer; background: #fff;">
+            Click / Double Click Me
+        </button>
+
+        <label for="hover-area">Hover Zone (mouseenter / mouseleave):</label>
+        <div id="hover-area" style="padding: 15px; background: rgba(255, 255, 255, 0.6); border-radius: 8px; text-align: center; cursor: crosshair;">
+            Move mouse here
+        </div>
+
+        <label for="tracking-area">Coordinate Tracker (mousemove):</label>
+        <div id="tracking-area" style="padding: 15px; background: rgba(255, 255, 255, 0.6); border-radius: 8px; text-align: center;">
+            Track X & Y Coordinates
+        </div>
+
+        <div id="log-box">
+            Event: <span id="event-name" style="font-weight: bold; color: #d9534f;">None</span>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('form');
+        const btn = document.getElementById('interactive-btn');
+        const hoverArea = document.getElementById('hover-area');
+        const trackArea = document.getElementById('tracking-area');
+        const log = document.getElementById('event-name');
+
+        // 1. Single Click
+        btn.addEventListener('click', () => {
+            log.textContent = 'click (Single Clicked)';
+            form.style.backgroundColor = '#90cdf4'; // light blue
+        });
+
+        // 2. Double Click
+        btn.addEventListener('dblclick', () => {
+            log.textContent = 'dblclick (Double Clicked)';
+            form.style.backgroundColor = '#feb2b2'; // light red
+        });
+
+        // 3. Mouse Enter
+        hoverArea.addEventListener('mouseenter', () => {
+            log.textContent = 'mouseenter (Entered Hover Area)';
+            hoverArea.style.backgroundColor = '#faf089'; // yellow
+        });
+
+        // 4. Mouse Leave
+        hoverArea.addEventListener('mouseleave', () => {
+            log.textContent = 'mouseleave (Left Hover Area)';
+            hoverArea.style.backgroundColor = 'rgba(255, 255, 255, 0.6)';
+        });
+
+        // 5. Mouse Move (Tracks X and Y position inside element)
+        trackArea.addEventListener('mousemove', (e) => {
+            log.textContent = `mousemove (X: ${e.offsetX}, Y: ${e.offsetY})`;
+        });
+
+        // 6. Right Click (Context Menu)
+        btn.addEventListener('contextmenu', (e) => {
+            e.preventDefault(); // Default right-click menu block karta hai
+            log.textContent = 'contextmenu (Right Clicked)';
+        });
+    </script>
+</body>
+</html>

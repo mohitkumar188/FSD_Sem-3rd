@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment-1</title>
+
+    <link rel="stylesheet" href="Assignment-1.css">
+</head>
+
+<body>
+    <div class="quiz">
+        <h1>Quiz Portal</h1>
+        <form>
+            <label>Name</label>
+            <br>
+            <input type="text" placeholder="Enter your name" onkeydown="keyboardEvent(event)" required>
+            <br>
+
+
+            <label>Roll No.</label>
+            <br>
+            <input type="text" placeholder="Enter 10 digit roll no." maxlength="10" required>
+            <br>
+
+
+            <label>Section</label>
+            <br>
+
+            <select onchange="sectionChange()" required>
+                <option value="">Select Section</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+                <option>D</option>
+            </select>
+            <br>
+
+            <button type="submit" onclick="mouseEvent()">
+                Start Quiz
+            </button>
+        </form>
+    </div>
+    <script src="Assignment-1.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Events Demo</title>
+    <link rel="stylesheet" href="keyboard_event.css">
+</head>
+<body>
+
+    <div id="form">
+        <h1>Keyboard Events</h1>
+        
+        <label for="keydown-input">onkeydown (Type a color: red, yellow, etc.):</label>
+        <input 
+            type="text" 
+            id="keydown-input" 
+            placeholder="Changes while pressing key"
+            onkeydown="document.getElementById('form').style.backgroundColor = this.value;"
+        >
+
+        <label for="keyup-input">onkeyup (Type a color: orange, pink, etc.):</label>
+        <input 
+            type="text" 
+            id="keyup-input" 
+            placeholder="Changes after key release"
+            onkeyup="document.getElementById('form').style.backgroundColor = this.value;"
+        >
+
+        <label for="modern-input">addEventListener (Modern & Recommended):</label>
+        <input 
+            type="text" 
+            id="modern-input" 
+            placeholder="Type hex code or color name"
+        >
+
+        <div id="log-box">Last Key Pressed: <span id="key-name">None</span></div>
+    </div>
+
+    <script>
+        // Modern approach: Separation of concerns
+        const modernInput = document.getElementById('modern-input');
+        const form = document.getElementById('form');
+        const keyName = document.getElementById('key-name');
+
+        modernInput.addEventListener('keyup', function(event) {
+            form.style.backgroundColor = event.target.value;
+            keyName.textContent = `"${event.key}" (Code: ${event.code})`;
+        });
+    </script>
+</body>
+</html>
