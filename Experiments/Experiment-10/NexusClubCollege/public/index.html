@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Club | College Event Portal</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo">Nexus<span>Club</span></div>
+            <nav class="nav-links">
+                <a href="#home" onclick="showStudentView()">Home</a>
+                <a href="#events" onclick="showStudentView()">Events</a>
+                <button id="toggle-admin-btn" class="btn btn-outline">Admin Panel</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= STUDENT VIEW ================= -->
+    <main id="student-view">
+        <!-- Hero / Club Introduction -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="badge">College Club Portal</span>
+                    <h1>Discover & Join Exciting Campus Events</h1>
+                    <p>
+                        Welcome to the official Nexus Club Event Management Portal. Stay updated with
+                        technical workshops, hackathons, cultural nights, and sports tournaments — all in one place.
+                    </p>
+                    <a href="#events" class="btn btn-primary">Explore Upcoming Events</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <h3 id="stat-events">0</h3>
+                        <p>Active Events</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="stat-registrations">0</h3>
+                        <p>Total Registrations</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>4+</h3>
+                        <p>Club Categories</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Event -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Featured Event</h2>
+                <div id="featured-container"></div>
+            </div>
+        </section>
+
+        <!-- Events Directory with Search & Filter -->
+        <section id="events" class="section bg-light">
+            <div class="container">
+                <div class="events-header">
+                    <h2 class="section-title">Upcoming Events</h2>
+                    <div class="controls">
+                        <input type="text" id="search-input" placeholder="Search event by name..." />
+                        <select id="category-filter">
+                            <option value="All">All Categories</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Sports">Sports</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="events-grid" class="events-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= ADMIN VIEW ================= -->
+    <main id="admin-view" class="hidden">
+        <div class="container section">
+            <div class="admin-top">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p class="muted">Manage college club events and monitor student registrations.</p>
+                </div>
+                <button id="logout-btn" class="btn btn-danger">Logout</button>
+            </div>
+
+            <!-- Admin KPIs -->
+            <div class="admin-stats">
+                <div class="card stat-card">
+                    <span>Total Events</span>
+                    <h3 id="admin-stat-events">0</h3>
+                </div>
+                <div class="card stat-card">
+                    <span>Total Registered Students</span>
+                    <h3 id="admin-stat-regs">0</h3>
+                </div>
+            </div>
+
+            <!-- Add / Edit Event Form -->
+            <div class="card form-card">
+                <h3 id="form-title">Add New Event</h3>
+                <form id="event-form">
+                    <input type="hidden" id="edit-event-id" />
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Event Name</label>
+                            <input type="text" id="ev-name" required placeholder="e.g. AI Study Jam" />
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="ev-category" required>
+                                <option value="Technical">Technical</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Sports">Sports</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="ev-date" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <input type="text" id="ev-time" required placeholder="e.g. 11:00 AM" />
+                        </div>
+                        <div class="form-group">
+                            <label>Venue</label>
+                            <input type="text" id="ev-venue" required placeholder="e.g. Auditorium" />
+                        </div>
+                        <div class="form-group">
+                            <label>Seat Capacity</label>
+                            <input type="number" id="ev-capacity" min="1" value="100" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="ev-desc" rows="3" required
+                            placeholder="Short details about the event..."></textarea>
+                    </div>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="ev-featured" />
+                        Mark as Featured Event on Home Page
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="save-event-btn">Add Event</button>
+                        <button type="button" class="btn btn-outline hidden" id="cancel-edit-btn">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Manage Events Table -->
+            <div class="card table-card">
+                <h3>Manage Events</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Category</th>
+                                <th>Date & Time</th>
+                                <th>Venue</th>
+                                <th>Seats</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-events-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Registered Students Table -->
+            <div class="card table-card">
+                <div class="events-header">
+                    <h3>Registered Students</h3>
+                    <div class="controls">
+                        <input type="text" id="reg-search-input" placeholder="Search name, email, or ticket..." />
+                        <select id="reg-event-filter">
+                            <option value="All">All Events</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>College / Year</th>
+                                <th>Phone</th>
+                                <th>Event</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-regs-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Registration Modal -->
+    <div id="register-modal" class="modal hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="reg-event-title">Register for Event</h3>
+                <button class="close-btn" onclick="closeModal('register-modal')">&times;</button>
+            </div>
+            <form id="register-form">
+                <input type="hidden" id="reg-event-id" />
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" required placeholder="Enter your full name" />
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="student@college.edu" />
+                </div>
+                <div class="form-group">
+                    <label>College / Year & Branch</label>
+                    <input type="text" id="reg-college" required placeholder="e.g. ABESEC - 2nd Year CSE-DS" />
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="reg-phone" required pattern="[0-9]{10}"
+                        placeholder="10-digit mobile number" />
+                </div>
+                <p id="reg-error" class="error-text"></p>
+                <button type="submit" class="btn btn-primary full-width">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="ticket-modal" class="modal hidden">
+        <div class="modal-box ticket-box">
+            <div class="modal-header">
+                <h3>Registration Confirmed</h3>
+                <button class="close-btn" onclick="closeModal('ticket-modal')">&times;</button>
+            </div>
+            <div id="ticket-content"></div>
+            <div class="form-actions" style="margin-top: 16px;">
+                <button class="btn btn-primary" onclick="window.print()">Print Pass</button>
+                <button class="btn btn-outline" onclick="closeModal('ticket-modal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Admin Login</h3>
+                <button class="close-btn" onclick="closeModal('login-modal')">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="admin-user" required placeholder="admin" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-pass" required placeholder="admin123" />
+                </div>
+                <p id="login-error" class="error-text"></p>
+                <button type="submit" class="btn btn-primary full-width">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 NexusClub Event Management System | ABES Engineering College</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
