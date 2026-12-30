@@ -1,0 +1,70 @@
+{
+  "events": [
+    {
+      "_id": "ev_1",
+      "name": "Annual Tech Hackathon 2027",
+      "category": "Technical",
+      "date": "2027-01-18",
+      "time": "10:00 AM",
+      "venue": "Main Auditorium, Block A",
+      "description": "24-hour coding hackathon focused on real-world campus and AI solutions. Open to all branches.",
+      "capacity": 120,
+      "featured": true
+    },
+    {
+      "_id": "ev_2",
+      "name": "Web Dev Bootcamp: Node & Express",
+      "category": "Workshop",
+      "date": "2027-01-24",
+      "time": "02:00 PM",
+      "venue": "Seminar Hall 2",
+      "description": "Hands-on session covering REST APIs, Express routing, and frontend-backend integration.",
+      "capacity": 60,
+      "featured": false
+    },
+    {
+      "_id": "ev_3",
+      "name": "Rhythm & Beats Cultural Night",
+      "category": "Cultural",
+      "date": "2027-02-02",
+      "time": "05:30 PM",
+      "venue": "Open Air Theatre",
+      "description": "Live music, dance performances, and open mic showcase hosted by the Cultural Society.",
+      "capacity": 200,
+      "featured": false
+    },
+    {
+      "_id": "ev_4",
+      "name": "Inter-Department Cricket League",
+      "category": "Sports",
+      "date": "2027-02-10",
+      "time": "09:00 AM",
+      "venue": "College Sports Ground",
+      "description": "Knockout leather-ball cricket tournament between all B.Tech departments.",
+      "capacity": 80,
+      "featured": false
+    }
+  ],
+  "registrations": [
+    {
+      "_id": "reg_1798007147312",
+      "eventId": "ev_3",
+      "eventName": "Rhythm & Beats Cultural Night",
+      "studentName": "Mohit Kumar",
+      "email": "mohitkumar96578@gmail.com",
+      "collegeYear": "ABESEC / 2nd & CSE-DS",
+      "phone": "7899595858",
+      "ticketId": "NEXUS-5378"
+    },
+    {
+      "_id": "reg_1797792791993",
+      "eventId": "ev_1",
+      "eventName": "Annual Tech Hackathon 2027",
+      "studentName": "Mohit Kumar",
+      "email": "mohitkumar96578@gmail.com",
+      "collegeYear": "ABESEC / 2nd & CSE-DS",
+      "phone": "7467073568",
+      "ticketId": "NEXUS-5250"
+    }
+  ]
+}
